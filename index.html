@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05071b">
+<title>O Universo de Nós Dois</title>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="config.js"></script>
+<script defer src="universo.js"></script>
+</head>
+<body>
+<div id="fundo"></div><canvas aria-hidden="true"></canvas><div id="sombra"></div>
+<header>
+<button id="leve" aria-label="Modo leve" title="Modo leve" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 2Q10 11 2 12Q10 13 10 22Q11 13 18 12Q11 11 10 2ZM19 2V8M16 5H22"/></svg></button>
+<span id="aviso" role="status"></span>
+<button id="som" aria-label="Música" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/><path id="mudo" d="M2 2L22 22"/></svg></button>
+</header>
+<main>
+<section id="inicio">
+<svg class="orbita" viewBox="-90 -45 180 90" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width=".85"><circle r="30" stroke-dasharray="104 7 34 6 27 11"/><ellipse rx="68" ry="13" transform="rotate(-17)"/><circle r="38" stroke-dasharray="1 6"/></g>
+<g fill="currentColor"><circle cx="53" cy="-24" r="3"/><circle cx="-43" cy="22.6" r="2"/><path d="M0 -26Q2 -2 18 0Q2 2 0 26Q-2 2 -18 0Q-2 -2 0 -26"/></g></svg>
+<h1>O Universo<br><i>de Nós Dois</i></h1>
+<div class="divider">✦</div>
+<p id="frase" aria-live="polite"></p>
+<div class="acao"><button id="pular" class="link">Pular introdução &nbsp; ›</button>
+<button class="cta" id="explorar" hidden>Explore o nosso universo <span>→</span></button></div>
+</section>
+<section id="mapa" hidden>
+<div class="rotulo" id="progresso"></div>
+<h2 id="nome" aria-live="polite"></h2>
+<div id="campo"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+<p id="dica"></p>
+<nav><button id="voltar" aria-label="Constelação anterior">‹</button><div id="pontos"></div><button id="seguir" aria-label="Próxima constelação">›</button></nav>
+<button id="rever" class="cta" hidden>Rever a surpresa</button>
+</section>
+<section id="final" hidden>
+<div id="coracao"><svg viewBox="0 0 100 100"></svg><button id="ouro" aria-label="Abrir a carta" hidden><b></b></button></div>
+<div id="convite" class="rotulo" hidden>Toque na estrela dourada</div>
+<div id="leitura" hidden>
+<div id="pagina" aria-live="polite"></div>
+<button class="cta" id="continuar">Continuar <span>→</span></button>
+<button class="link" id="retornar" hidden>Revisitar as lembranças</button>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="titulo">
+<button id="fechar" aria-label="Fechar">×</button>
+<div id="numero" class="rotulo"></div><h2 id="titulo"></h2>
+<div id="foto"></div><p id="texto"></p><button id="ok" class="cta">Voltar ao céu</button>
+</dialog>
+</body></html>
