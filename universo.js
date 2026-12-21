@@ -57,9 +57,10 @@ addEventListener("pointermove",e=>{
   body.style.setProperty("--x",(.5-e.clientX/innerWidth)*2+"%");
   body.style.setProperty("--y",(.5-e.clientY/innerHeight)*2+"%");
 });
+let trilha;
 if(config.musica){
   const musica=new Audio(config.musica),som=$("#som");
-  musica.loop=true;musica.volume=.35;som.hidden=false;
+  trilha=musica;musica.loop=true;musica.volume=.35;som.hidden=false;
   som.onclick=async()=>{
     if(!musica.paused)musica.pause();
     else try{await musica.play()}catch{aviso("Música indisponível")}
@@ -105,8 +106,9 @@ function linhas(){
     if(descobertas.has(5*grupo+i)){if(prev)linha(prev,p,false);prev=p}
   });
   $("#progresso").textContent=descobertas.size+" de 15 estrelas";
+  const faltam=pos[grupo].filter((_,i)=>!descobertas.has(5*grupo+i)).length;
   $("#dica").textContent=prev&&pos[grupo].every((_,i)=>descobertas.has(5*grupo+i))?
-    (descobertas.size===15?"Todas as estrelas descobertas":"Explore outra constelação"):"Toque em uma estrela";
+    (descobertas.size===15?"Todas as estrelas descobertas":"Explore outra constelação"):(faltam===1?"Falta 1 estrela aqui":"Faltam "+faltam+" estrelas aqui")+" · Toque para abrir";
   $("#rever").hidden=descobertas.size!==15;
 }
 function mostrar(g){
@@ -124,13 +126,13 @@ function mostrar(g){
     s.className="estrela";s.setAttribute("aria-label","Estrela "+(id+1));
     s.setAttribute("aria-pressed",descobertas.has(id));s.classList.toggle("vista",descobertas.has(id));
     s.style.cssText="left:"+x+"%;top:"+y+"%;animation-delay:-"+i*.5+"s";
-    s.innerHTML="<b></b>";s.onclick=()=>lembranca(id,s,x,y);campo.append(s);
+    s.innerHTML="<b></b><small>"+(id+1)+"</small>";s.onclick=()=>lembranca(id,s,x,y);campo.append(s);
   });
   linhas();efeito(campo);
 }
 function foto(el,src){
   if(!src)return;
-  const img=new Image();img.alt="Nós dois";img.onerror=()=>img.remove();img.src=src;el.prepend(img);
+  const img=new Image();img.alt=({"nos-3.webp":"Você sorrindo com um livro nas mãos","nos-5.webp":"Seu reflexo no espelho","nos-6.webp":"Seu olhar"})[src.split("/").pop()]||"Nós dois";img.onerror=()=>img.remove();img.src=src;el.prepend(img);
 }
 async function lembranca(id,s,x,y){
   if(ocupado)return;ocupado=true;atual=s;
@@ -140,13 +142,28 @@ async function lembranca(id,s,x,y){
   $("#mapa").inert=true;
   $("#numero").textContent="Estrela "+String(id+1).padStart(2,"0");
   $("#titulo").textContent=item.titulo;$("#texto").textContent=item.texto;
-  $("#foto").replaceChildren();foto($("#foto"),item.foto);
+  $("#foto").replaceChildren();if(item.video){
+    const video=document.createElement("video");
+    video.controls=true;video.playsInline=true;video.preload="metadata";
+    video.setAttribute("aria-label","Nosso vídeo");
+    video.src=item.video+"#t=0.01";
+    let retomar=false;
+    video.onplay=()=>{if(trilha&&!trilha.paused){retomar=true;trilha.pause()}};
+    video.onpause=()=>{if(retomar){retomar=false;trilha.play().catch(()=>{})}};
+    video.onerror=()=>{
+      const link=document.createElement("a");
+      link.href=item.video;link.textContent="Abrir o vídeo";link.target="_blank";link.rel="noopener";
+      video.replaceWith(link);
+    };
+    $("#foto").append(video);
+  }else foto($("#foto"),item.foto);
   $("#ok").textContent=descobertas.size===15&&!concluido?"Continuar":"Voltar ao céu";
   await espera(620);modal.showModal();modal.scrollTop=0;
 }
 $("#ok").onclick=$("#fechar").onclick=()=>modal.close();
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
 modal.onclose=async()=>{
+  $("#foto video")?.pause();$("#foto").replaceChildren();
   body.classList.remove("zoom");atual.classList.remove("acesa");
   await espera(450);$("#mapa").inert=false;ocupado=false;
   if(descobertas.size===15&&!concluido)surpresa();

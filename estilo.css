@@ -105,3 +105,11 @@ dialog{position:fixed;inset:0;margin:auto}
 #pagina:has(img){font-size:clamp(18px,2.85svh,28px)}
 @media(max-height:650px){.lendo #coracao{width:15svh}#leitura button{margin-top:14px}}
 @media(max-aspect-ratio:4/5){#inicio{padding-bottom:21svh}}
+.estrela small{position:absolute;top:calc(100% - 3px);color:#f4efff;font:12px system-ui;text-shadow:0 1px 4px #000}
+.vista small,#foto a{color:var(--gold)}
+#foto video{display:block;margin:14px auto;max-width:100%;max-height:39svh;border-radius:12px;background:#030314;width:100%;object-fit:contain}
+#foto img{height:auto;width:auto;max-width:100%;max-height:36svh}
+dialog:has(#foto :is(img,video)){padding:44px 18px 20px}
+dialog:has(#foto :is(img,video)) h2{font-size:clamp(24px,4svh,34px)}
+dialog:has(#foto :is(img,video)) p{font-size:clamp(17px,2.45svh,21px);margin:15px auto}
+@media(max-height:650px){#foto img,#foto video{max-height:29svh}}
