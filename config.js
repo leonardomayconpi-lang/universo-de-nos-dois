@@ -8,9 +8,9 @@ const config = {
   versao: 1,
   estrelas: [
     // NOSSO PASSADO — substitua pelas lembranças reais de vocês.
-    { titulo: "O primeiro encontro", texto: "Se eu pudesse voltar ao nosso primeiro encontro, iria só para sentir outra vez o frio na barriga de ter você por perto.", foto: "imagens/nos-2.webp" },
+    { titulo: "O primeiro encontro", texto: "Se eu pudesse voltar ao nosso primeiro encontro, iria só para sentir outra vez o frio na barriga de ter você por perto.", foto: "imagens/enc.jpeg" },
     { titulo: "As primeiras conversas", texto: "Queria poder ler as nossas primeiras conversas com os olhos de quem ainda não fazia ideia do quanto você ia significar pra mim.", foto: "" },
-    { titulo: "O começo de nós", texto: "Em que instante será que eu comecei a pensar em nós dois quando imaginava o meu futuro?", foto: "imagens/nos-1.webp" },
+    { titulo: "O começo de nós", texto: "Em que instante será que eu comecei a pensar em nós dois quando imaginava o meu futuro?", foto: "imagens/fo.jpeg" },
     { titulo: "Um instante só nosso", texto: "Se eu pudesse guardar um pedacinho do tempo, escolheria um daqueles instantes em que só a gente entende a graça.", foto: "" },
     { titulo: "Caminhos", texto: "Às vezes penso em quantas pequenas escolhas me trouxeram até você. Tenho vontade de agradecer por cada uma.", foto: "imagens/nos-4.webp" },
     // NOSSO PRESENTE
